@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+env/
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Models (large files)
+models/*.h5
+models/*.keras
+models/*.pb
+
+# Data files
+data/*.wav
+data/*.mp3
+data/sample_audio/*
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+test_output/
