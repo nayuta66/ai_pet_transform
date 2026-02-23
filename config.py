@@ -201,3 +201,16 @@ DETECTION_CONFIG = {
     'min_duration': 0.3,          # 最短持续时间(秒)
     'max_duration': 5.0,          # 最长持续时间(秒)
 }
+
+# 大模型 API 配置
+# 支持 OpenAI 兼容接口：OpenAI / DeepSeek / 通义千问 / Moonshot / GLM 等
+LLM_CONFIG = {
+    'api_key': '',                                  # 你的 API Key（也可通过环境变量 PET_LLM_API_KEY 设置）
+    'base_url': 'https://api.deepseek.com/v1',     # API 地址（按需切换）
+    'model': 'deepseek-chat',                       # 模型名称
+    # 常用配置示例：
+    # OpenAI:     base_url='https://api.openai.com/v1',          model='gpt-4o-mini'
+    # DeepSeek:   base_url='https://api.deepseek.com/v1',        model='deepseek-chat'
+    # Moonshot:   base_url='https://api.moonshot.cn/v1',         model='moonshot-v1-8k'
+    # 通义千问:    base_url='https://dashscope.aliyuncs.com/compatible-mode/v1', model='qwen-turbo'
+}

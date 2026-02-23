@@ -133,12 +133,16 @@ class FeatureExtractor:
         """将音频转换为模型输入（归一化Mel频谱图，128x128x1）"""
         mel_spec = self.extract_mel_spectrogram(audio)
 
-        from scipy.ndimage import zoom
-        zoom_factors = (
-            target_shape[0] / mel_spec.shape[0],
-            target_shape[1] / mel_spec.shape[1]
-        )
-        resized = zoom(mel_spec, zoom_factors, order=1)
+        ri = np.linspace(0, mel_spec.shape[0] - 1, target_shape[0])
+        rf = np.floor(ri).astype(int)
+        rc = np.minimum(rf + 1, mel_spec.shape[0] - 1)
+        rw = ri - rf
+        tmp = mel_spec[rf] * (1 - rw[:, None]) + mel_spec[rc] * rw[:, None]
+        ci = np.linspace(0, tmp.shape[1] - 1, target_shape[1])
+        cf = np.floor(ci).astype(int)
+        cc = np.minimum(cf + 1, tmp.shape[1] - 1)
+        cw = ci - cf
+        resized = tmp[:, cf] * (1 - cw[None, :]) + tmp[:, cc] * cw[None, :]
 
         min_val, max_val = resized.min(), resized.max()
         if max_val > min_val:
